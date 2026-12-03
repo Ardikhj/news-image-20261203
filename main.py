@@ -1,27 +1,31 @@
-"""Copy the pre-rendered entry image to the output directory.
-
-Standard library only: no network, no Pillow, no exec. The image was
-rendered at build time and ships in this repository as entry.png, so every
-run writes exactly the same bytes.
-"""
-
 import os
 import shutil
 import sys
 
+MAX_BYTES = 1_048_576
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    source = os.path.join(here, "entry.png")
+    src = os.path.join(here, "entry.png")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    dst = os.path.join(out_dir, "entry.png")
+    with open(src, "rb") as handle:
+        magic = handle.read(8)
+    if magic != PNG_MAGIC:
+        sys.exit("entry.png is not a PNG file")
+    size = os.path.getsize(src)
+    if size > MAX_BYTES:
+        sys.exit(f"entry.png is {size} bytes, over the 1 MiB limit")
     os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(source, target)
-    if os.path.getsize(target) != os.path.getsize(source):
-        raise SystemExit("copy mismatch: output differs from entry.png")
-    print("wrote %s (%d bytes)" % (target, os.path.getsize(target)))
-    return 0
+    shutil.copyfile(src, dst)
+    with open(dst, "rb") as handle:
+        written_magic = handle.read(8)
+    if written_magic != PNG_MAGIC or os.path.getsize(dst) != size:
+        sys.exit("written entry.png failed verification")
+    print(f"wrote {dst} ({size} bytes)")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

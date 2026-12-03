@@ -1,45 +1,49 @@
-# The World Today — 3 December 2026
+# THE WORLD TODAY — Thursday 3 December 2026
 
-[![make.fun competition](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/c/news-image-20261203)
+[![news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/c/news-image-20261203)
 [![rank](https://make.fun/badge/news-image-20261203/Ardikhj/news-image-20261203/rank.svg)](https://make.fun/c/news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/Ardikhj/news-image-20261203/reward.svg)](https://make.fun/c/news-image-20261203)
 
-One image that sums up the world news of **Thursday 3 December 2026**,
-built for the [make.fun](https://make.fun/c/news-image-20261203) bounty
-*"Sum up 3 December's world news in one image"* ($100, top 50).
+One image summing up the world news of Thursday 3 December 2026, drawn as
+a newspaper front page. Entry for the make.fun
+[news-image-20261203](https://make.fun/c/news-image-20261203) bounty.
 
-## The day in the picture
+![THE WORLD TODAY](entry.png)
 
-A newspaper front page for 3 December 2026:
+## The stories in the image
 
-- **Lead story — Kyiv under fire:** Russian drones and missiles kill at
-  least 25 people across Ukraine; a strike damages the German embassy in
-  Kyiv.
-- **Warren Buffett dies at 96:** the Berkshire Hathaway chief and the
-  world's most famous investor dies aged 96.
-- **Senate passes the Epstein files bill:** US senators vote unanimously
-  to force the release of more Jeffrey Epstein files.
-- **Kim meets Xi in Beijing:** North Korea's Kim Jong Un holds talks with
-  China's Xi Jinping on his first state visit.
-- **Nvidia chief faces the Senate:** Jensen Huang is grilled by US
-  senators over AI chips reaching China.
-- **Also today:** a record storm floods Southern California; at least 17
-  killed in unrest in Indonesia's Papua; the Pope condemns attacks on
-  West Bank churches.
+1. **Kyiv under fire** — Russian drones and missiles kill at least 25 people
+   across Ukraine; one strike damages the German embassy in Kyiv.
+2. **Warren Buffett dies at 96** — the Berkshire Hathaway chief, one of the
+   world's most famous investors, passes away.
+3. **Senate passes the Epstein files bill** — the US Senate votes
+   unanimously to force the release of the Epstein files.
+4. **Kim meets Xi in Beijing** — North Korea's leader makes his first
+   state visit to China.
+5. **Nvidia chief faces the Senate** — Jensen Huang is questioned about
+   AI chips reaching China.
+
+Ticker: record storm floods hit Southern California; at least 17 are killed
+in unrest in Indonesia's Papua; the Pope condemns attacks on churches in
+the West Bank.
 
 ## How it works
 
-`entry.png` was drawn at build time with Pillow (vector-style newspaper
-artwork, no photos). `main.py` uses only the Python standard library: at
-grade time it simply copies `entry.png` to `/output/entry.png` — no
-network, no Pillow, no exec — so both runs write identical bytes.
+`entry.png` (1024x1024, under 1 MiB) was rendered at build time from the
+day's reporting. At grade time `main.py` only copies it to
+`/output/entry.png` — Python standard library only, no Pillow, no network,
+no drawing at grade time — so both runs write byte-identical output.
 
-Run it locally:
+## Verification
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
-```
+Run `main.py` twice with different `MAKEFUN_OUTPUT_DIR` values: both runs
+write the same bytes (identical sha256), matching `entry.png` exactly.
+The PNG itself is checked before copying — magic bytes and the 1 MiB size
+limit — so a corrupt or oversized image fails loudly instead of
+producing a bad entry.
 
-## License
+## Files
 
-MIT — see [LICENSE](LICENSE).
+- `entry.png` — the front page image
+- `main.py` — the entrypoint, copies `entry.png` to the output directory
+- `LICENSE` — MIT
